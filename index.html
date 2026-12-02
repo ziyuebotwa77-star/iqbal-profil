@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iqbal // Contact & Social Media</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f2e900;       /* Kuning Brutalist */
+    --black: #0a0a0a;    /* Hitam Pekat */
+    --red: #ff2b2b;      /* Merah Agresif */
+    --white: #ffffff;    /* Putih */
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--black);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    display: flex;
+    justify-content: center;
+    /* Pattern kotak-kotak khas brutalist */
+    background-image:
+      linear-gradient(45deg, rgba(0,0,0,0.06) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(0,0,0,0.06) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.06) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.06) 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    background: var(--black);
+    color: var(--bg);
+    border: 5px solid var(--black);
+    padding: 28px 24px;
+    box-shadow: 10px 10px 0 var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: "///";
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    font-size: 90px;
+    font-weight: 900;
+    color: var(--red);
+    opacity: 0.55;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+    border: 3px solid var(--bg);
+    transform: rotate(-2deg);
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-size: clamp(38px, 9vw, 64px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    font-weight: 900;
+    text-shadow: 4px 4px 0 var(--red);
+    word-break: break-word;
+  }
+
+  .header h1 span {
+    color: var(--red);
+    text-shadow: 4px 4px 0 var(--bg);
+  }
+
+  .header p {
+    margin-top: 14px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .blink {
+    display: inline-block;
+    width: 12px;
+    height: 20px;
+    background: var(--red);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---- CARDS ---- */
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    border: 5px solid var(--black);
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--black);
+    box-shadow: 8px 8px 0 var(--black);
+    transition: transform 0.08s linear, box-shadow 0.08s linear, background 0.08s;
+    position: relative;
+    text-transform: uppercase;
+  }
+
+  .card:hover {
+    transform: translate(4px, 4px);
+    box-shadow: 4px 4px 0 var(--black);
+    background: var(--bg);
+  }
+
+  .card:active {
+    transform: translate(8px, 8px);
+    box-shadow: 0 0 0 var(--black);
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: var(--black);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    border: 3px solid var(--black);
+  }
+
+  .card:hover .icon {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .info { flex: 1; min-width: 0; }
+
+  .info .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    opacity: 0.6;
+    margin-bottom: 3px;
+  }
+
+  .info .value {
+    font-size: clamp(14px, 3.6vw, 17px);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .arrow {
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+    color: var(--red);
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 4px solid var(--black);
+    padding-top: 14px;
+  }
+
+  .footer .badge {
+    background: var(--black);
+    color: var(--bg);
+    padding: 4px 10px;
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0 var(--red);
+  }
+
+  @media (max-width: 420px) {
+    .header { padding: 22px 18px; box-shadow: 8px 8px 0 var(--red); }
+    .card { padding: 14px 14px; gap: 12px; box-shadow: 6px 6px 0 var(--black); }
+    .icon { width: 44px; height: 44px; font-size: 20px; }
+    .header::before { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <header class="header">
+      <div class="tag">CONTACT & SOCIAL MEDIA</div>
+      <h1>IQBAL<span>.</span></h1>
+      <p>CONNECT WITH ME<span class="blink"></span></p>
+    </header>
+
+    <!-- Username/email tetep disembunyiin dari teks visual, cuma kode & label aja -->
+    <a class="card" href="https://wa.me/12269603404" target="_blank" rel="noopener">
+      <div class="icon">WA</div>
+      <div class="info">
+        <div class="label">WHATSAPP</div>
+        <div class="value">KIRIM PESAN</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/@iqblll12" target="_blank" rel="noopener">
+      <div class="icon">TT</div>
+      <div class="info">
+        <div class="label">TIKTOK</div>
+        <div class="value">LIHAT PROFIL</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="https://www.instagram.com/iqbal_dev11" target="_blank" rel="noopener">
+      <div class="icon">IG</div>
+      <div class="info">
+        <div class="label">INSTAGRAM</div>
+        <div class="value">LIHAT PROFIL</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="https://www.facebook.com/share/1CcYxnLT3J/" target="_blank" rel="noopener">
+      <div class="icon">FB</div>
+      <div class="info">
+        <div class="label">FACEBOOK</div>
+        <div class="value">LIHAT PROFIL</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="https://t.me/iqbal110022" target="_blank" rel="noopener">
+      <div class="icon">TG</div>
+      <div class="info">
+        <div class="label">TELEGRAM</div>
+        <div class="value">KIRIM PESAN</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="mailto:iqbaldevid01@gmail.com">
+      <div class="icon">@</div>
+      <div class="info">
+        <div class="label">EMAIL</div>
+        <div class="value">KIRIM EMAIL</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <footer class="footer">
+      <span class="badge">SOCIAL LINKS</span>
+      <span>© 2026 // IQBAL</span>
+    </footer>
+
+  </div>
+</body>
+</html>
