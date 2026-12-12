@@ -112,7 +112,10 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
   font:700 22px "JetBrains Mono",monospace;
   box-shadow:var(--sh-sm);
   flex:none;
+  position:relative;
+  overflow:hidden;
 }
+.avatar-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero h1{
   font-size:24px;
   font-weight:700;
@@ -188,6 +191,61 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
   margin-top:26px;padding:11px;
   border:var(--bd);background:var(--cd);box-shadow:var(--sh-sm);
 }
+
+/* story (gaya WhatsApp status) */
+.story{
+  grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:14px 16px;
+  border:var(--bd);background:var(--cd);color:var(--fg);box-shadow:var(--sh);
+  font:inherit;text-align:left;cursor:pointer;
+  transition:transform .12s,box-shadow .12s,background .15s;
+}
+.story:hover{background:var(--yl);color:#000;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ln)}
+.story:hover p,.story:hover .sv-tx span{color:#000}
+.story:active{transform:translate(3px,3px);box-shadow:none}
+.sv-av{
+  position:relative;overflow:hidden;flex:none;width:52px;height:52px;display:grid;place-items:center;
+  background:var(--ac);color:#fff;border:var(--bd);font:700 18px "JetBrains Mono",monospace;
+  outline:3px solid var(--ok);outline-offset:3px;margin:3px;
+}
+.story.seen .sv-av{outline-color:var(--mut)}
+.sv-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sv-tx{display:flex;flex-direction:column;gap:2px;min-width:0;margin-right:auto}
+.sv-tx b{font-size:14px;font-weight:700;text-transform:uppercase}
+.sv-tx span{color:var(--mut);font:600 11.5px "JetBrains Mono",monospace}
+.sv-new{padding:3px 8px;border:2px solid var(--ln);background:var(--yl);color:#000;font:700 11px "JetBrains Mono",monospace;text-transform:uppercase}
+.story.seen .sv-new{display:none}
+.story .arr{flex:none}
+.story:hover .arr{background:#000;color:#fff}
+
+.sv{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;background:rgba(0,0,0,.92);animation:svin .15s ease both}
+.sv[hidden]{display:none}
+@keyframes svin{from{opacity:0}}
+.sv-box{
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:460px;height:100vh;height:100dvh;
+  background:#000;color:#fff;border-left:2.5px solid #fff;border-right:2.5px solid #fff;
+}
+.sv-bar{height:8px;margin:12px 12px 0;border:2px solid #fff;background:rgba(255,255,255,.2);overflow:hidden;flex:none}
+.sv-bar i{display:block;height:100%;width:0;background:var(--yl)}
+.sv-head{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;flex:none;border-bottom:2.5px solid #fff}
+.sv-head .sv-av{width:38px;height:38px;outline:0;margin:0;border-color:#fff;font-size:14px}
+.sv-who{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.sv-who b{font-size:14px;font-weight:700;text-transform:uppercase}
+.sv-who span{font:600 11px "JetBrains Mono",monospace;color:#ddd}
+.sv-btn{
+  width:36px;height:36px;display:grid;place-items:center;flex:none;cursor:pointer;
+  background:var(--yl);color:#000;border:2px solid #fff;box-shadow:2px 2px 0 #fff;
+  transition:transform .1s,box-shadow .1s,background .15s;
+}
+.sv-btn:hover{background:#fff}
+.sv-btn:active{transform:translate(2px,2px);box-shadow:none}
+.sv-stage{position:relative;flex:1;min-height:0;background:#000;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sv-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.sv-load{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #fff;background:var(--yl);display:none;animation:svsp 1s steps(4) infinite}
+.sv-box.wait .sv-load{display:block}
+@keyframes svsp{to{transform:rotate(360deg)}}
+.sv-err{position:absolute;left:16px;right:16px;bottom:16px;padding:10px 12px;border:2.5px solid #fff;background:#ff1e1e;color:#fff;font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;display:none}
+.sv-box.bad .sv-err{display:block}
+.sv-box.bad .sv-load{display:none}
 </style>
 </head>
 <body>
@@ -201,7 +259,7 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
   <section class="pn">
     <div class="hero">
       <div class="hero-left">
-        <div class="avatar-box">IQ</div>
+        <div class="avatar-box">IQ<img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="Iqbal" onerror="this.remove()"></div>
         <div>
           <h1>Iqbal</h1>
           <p>Contact &amp; Social Media Links</p>
@@ -214,6 +272,13 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
   <div class="sec">Pilih Platform</div>
 
   <div class="grid">
+    <button class="story" id="storyBtn" type="button" aria-label="Lihat story Iqbal">
+      <span class="sv-av">IQ<img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="" onerror="this.remove()"></span>
+      <span class="sv-tx"><b>Story Iqbal</b><span>Tap untuk lihat</span></span>
+      <span class="sv-new">Baru</span>
+      <span class="arr"><i data-lucide="play"></i></span>
+    </button>
+
     <a class="tl" href="https://wa.me/12269603404" target="_blank" rel="noopener">
       <div class="tl-head">
         <div class="ib"><i data-lucide="message-circle"></i></div>
@@ -267,6 +332,14 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
       <b>Email</b>
       <span>Kirim Email</span>
     </a>
+    <a class="tl" href="https://github.com/ziyuebotwa77-star" target="_blank" rel="noopener">
+      <div class="tl-head">
+        <div class="ib"><i data-lucide="github"></i></div>
+        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
+      </div>
+      <b>GitHub</b>
+      <span>Lihat Profil</span>
+    </a>
     <a class="tl" href="https://iqbal-tools.vercel.app" target="_blank" rel="noopener">
       <div class="tl-head">
         <div class="ib"><i data-lucide="wrench"></i></div>
@@ -279,6 +352,23 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
 
   <footer class="ft">Iqbal — IqbalDev © 2026</footer>
 </main>
+
+<div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-label="Story Iqbal">
+  <div class="sv-box" id="svBox">
+    <div class="sv-bar"><i id="svFill"></i></div>
+    <div class="sv-head">
+      <span class="sv-av">IQ<img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="" onerror="this.remove()"></span>
+      <div class="sv-who"><b>Iqbal</b><span>Hari ini</span></div>
+      <button class="sv-btn" id="svMute" type="button" aria-label="Suara"></button>
+      <button class="sv-btn" id="svClose" type="button" aria-label="Tutup"><i data-lucide="x"></i></button>
+    </div>
+    <div class="sv-stage" id="svStage">
+      <video id="svVideo" playsinline webkit-playsinline preload="none"></video>
+      <div class="sv-load"></div>
+      <div class="sv-err">Video gagal dimuat. Coba lagi nanti.</div>
+    </div>
+  </div>
+</div>
 
 <script>
 const ICN={
@@ -293,7 +383,12 @@ const ICN={
   'send':'<path d="M21 3 10 14"/><path d="M21 3l-6.5 18-4-7-7-4z"/>',
   'mail':'<rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/>',
   'wrench':'<path d="M14.5 6.5a4.5 4.5 0 0 0-6 5.6L3 17.6 6.4 21l5.5-5.5a4.5 4.5 0 0 0 5.6-6l-3 3-3-.5-.5-3z"/>',
-  'arrow-up-right':'<path d="M7 17 17 7"/><path d="M8 7h9v9"/>'
+  'arrow-up-right':'<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+  'x':'<path d="M6 6l12 12M18 6 6 18"/>',
+  'play':'<path d="M7 4v16l13-8z"/>',
+  'volume-2':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8v8M20 6v12"/>',
+  'volume-x':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+  'github':'<path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>'
 };
 document.querySelectorAll('i[data-lucide]').forEach(el=>{
   const t=document.createElement('template');
@@ -316,6 +411,68 @@ btn.onclick=()=>{
   try{localStorage.setItem('iq-theme',d?'d':'l')}catch{}
 };
 try{if(localStorage.getItem('iq-theme')==='d')setTheme(true)}catch{}
+
+/* ===== story: video baru diminta saat dibuka, dilepas saat ditutup (anti-ngeleg) ===== */
+(()=>{
+  const SRC='https://videotourl.com/videos/1797048851007-d971f33a-f7c6-4d7f-ba0e-b210f2463408.mp4',KEY='iq-story-seen';
+  const $=id=>document.getElementById(id);
+  const ico=n=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico">'+ICN[n]+'</svg>';
+  const sv=$('sv'),box=$('svBox'),v=$('svVideo'),fill=$('svFill'),stage=$('svStage'),mute=$('svMute'),open=$('storyBtn');
+  let opened=false,raf=0,holdT=0,held=false,warmed=false,muted=false;
+
+  /* tanda sudah dilihat */
+  try{if(localStorage.getItem(KEY)===SRC)open.classList.add('seen')}catch{}
+  /* mulai sambungan ke server saat jari/kursor menyentuh kartu (murah, video belum diunduh) */
+  const warm=()=>{if(warmed)return;warmed=true;const l=document.createElement('link');l.rel='preconnect';l.href=new URL(SRC).origin;document.head.appendChild(l)};
+  ['pointerenter','touchstart','focus'].forEach(e=>open.addEventListener(e,warm,{passive:true}));
+
+  const setMute=()=>{v.muted=muted;mute.innerHTML=ico(muted?'volume-x':'volume-2')};
+  const tick=()=>{if(v.duration>0)fill.style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick)};
+
+  function openStory(){
+    opened=true;held=false;
+    box.className='sv-box wait';fill.style.width='0%';
+    sv.hidden=false;document.body.style.overflow='hidden';
+    setMute();
+    v.preload='auto';v.src=SRC;           /* baru dipanggil di sini, bukan saat halaman dibuka */
+    const p=v.play();
+    if(p&&p.catch)p.catch(()=>{muted=true;setMute();v.play().catch(()=>{})});   /* suara diblokir browser -> bisu dulu */
+    cancelAnimationFrame(raf);tick();
+    try{localStorage.setItem(KEY,SRC)}catch{}
+    open.classList.add('seen');
+    $('svClose').focus();
+  }
+  function closeStory(){
+    if(!opened)return;opened=false;
+    cancelAnimationFrame(raf);clearTimeout(holdT);
+    v.pause();v.removeAttribute('src');v.load();   /* putus unduhan & bebaskan memori */
+    sv.hidden=true;document.body.style.overflow='';
+    open.focus();
+  }
+
+  open.addEventListener('click',openStory);
+  $('svClose').addEventListener('click',closeStory);
+  mute.addEventListener('click',()=>{muted=!muted;setMute()});
+  document.addEventListener('keydown',e=>{if(opened&&e.key==='Escape')closeStory()});
+  document.addEventListener('visibilitychange',()=>{if(!opened)return;if(document.hidden)v.pause();else if(!held)v.play().catch(()=>{})});
+
+  v.addEventListener('waiting',()=>{if(opened)box.classList.add('wait')});
+  v.addEventListener('playing',()=>box.classList.remove('wait'));
+  v.addEventListener('canplay',()=>box.classList.remove('wait'));
+  v.addEventListener('ended',closeStory);
+  v.addEventListener('error',()=>{if(opened)box.className='sv-box bad'});
+
+  /* tahan = jeda, ketuk kiri = ulang, ketuk kanan = tutup (seperti WhatsApp) */
+  stage.addEventListener('pointerdown',()=>{held=false;clearTimeout(holdT);holdT=setTimeout(()=>{held=true;v.pause()},180)});
+  const rel=e=>{
+    clearTimeout(holdT);
+    if(held){held=false;if(opened)v.play().catch(()=>{});return}
+    if(e.type!=='pointerup'||!opened)return;
+    const r=stage.getBoundingClientRect();
+    if(e.clientX-r.left<r.width*.3){v.currentTime=0}else closeStory();
+  };
+  ['pointerup','pointercancel','pointerleave'].forEach(e=>stage.addEventListener(e,rel));
+})();
 </script>
 </body>
 </html>
