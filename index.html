@@ -10,32 +10,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{
-  --bg:#f4f2ec;
-  --cd:#ffffff;
-  --in:#ffffff;
-  --fg:#000000;
-  --mut:#333333;
-  --ln:#000000;
-  --ac:#ff4d28;
-  --yl:#ffde00;
-  --ok:#00c853;
-  --sh:4px 4px 0px #000000;
-  --sh-sm:2px 2px 0px #000000;
-  --bd:2.5px solid #000000;
+  --bg:#f4f2ec; --cd:#ffffff; --in:#ffffff; --fg:#000000; --mut:#333333;
+  --ln:#000000; --ac:#ff4d28; --yl:#ffde00; --ok:#00c853;
+  --sh:4px 4px 0px #000000; --sh-sm:2px 2px 0px #000000; --bd:2.5px solid #000000;
 }
 :root.d{
-  --bg:#121212;
-  --cd:#1e1e1e;
-  --in:#181818;
-  --fg:#ffffff;
-  --mut:#cccccc;
-  --ln:#ffffff;
-  --ac:#ff5c38;
-  --yl:#ffe600;
-  --ok:#00e676;
-  --sh:4px 4px 0px #ffffff;
-  --sh-sm:2px 2px 0px #ffffff;
-  --bd:2.5px solid #ffffff;
+  --bg:#121212; --cd:#1e1e1e; --in:#181818; --fg:#ffffff; --mut:#cccccc;
+  --ln:#ffffff; --ac:#ff5c38; --yl:#ffe600; --ok:#00e676;
+  --sh:4px 4px 0px #ffffff; --sh-sm:2px 2px 0px #ffffff; --bd:2.5px solid #ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;border-radius:0!important}
 html{scroll-behavior:smooth}
@@ -56,13 +38,9 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
 @keyframes pl{50%{opacity:.2}}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* header top bar */
 .top{
   display:flex;align-items:center;gap:10px;
-  padding:14px 16px;
-  background:var(--cd);
-  border:var(--bd);
-  box-shadow:var(--sh);
+  padding:14px 16px;background:var(--cd);border:var(--bd);box-shadow:var(--sh);
   margin:16px 0 22px;
 }
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.5px;margin-right:auto}
@@ -80,111 +58,74 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
 .ghost:hover{background:var(--yl);color:#000}
 .ghost:active{transform:translate(2px,2px);box-shadow:none}
 
-/* panel hero */
-.pn{
-  background:var(--cd);
-  border:var(--bd);
-  box-shadow:var(--sh);
-  padding:20px;
-  margin-bottom:20px;
-  animation:up .25s ease both;
-}
-.hero{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
-}
-.hero-left{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
+.pn{background:var(--cd);border:var(--bd);box-shadow:var(--sh);padding:20px;margin-bottom:20px;animation:up .25s ease both;}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.hero-left{display:flex;align-items:center;gap:14px;}
 .avatar-box{
-  width:56px;
-  height:56px;
-  border:var(--bd);
-  background:var(--ac);
-  color:#fff;
-  display:grid;
-  place-items:center;
-  font:700 22px "JetBrains Mono",monospace;
-  box-shadow:var(--sh-sm);
-  flex:none;
-  position:relative;
-  overflow:hidden;
+  width:56px;height:56px;border:var(--bd);background:var(--ac);color:#fff;
+  display:grid;place-items:center;font:700 22px "JetBrains Mono",monospace;
+  box-shadow:var(--sh-sm);flex:none;position:relative;overflow:hidden;
 }
 .avatar-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hero h1{
-  font-size:24px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.3px;
-  line-height:1.15;
-}
-.hero p{
-  font:600 12px "JetBrains Mono",monospace;
-  margin-top:4px;
-}
+.hero h1{font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;line-height:1.15;}
+.hero p{font:600 12px "JetBrains Mono",monospace;margin-top:4px;}
 .tag-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:5px 10px;
-  border:2px solid var(--ln);
-  background:var(--yl);
-  color:#000;
-  font:700 11.5px "JetBrains Mono",monospace;
-  text-transform:uppercase;
-  box-shadow:var(--sh-sm);
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+  border:2px solid var(--ln);background:var(--yl);color:#000;
+  font:700 11.5px "JetBrains Mono",monospace;text-transform:uppercase;box-shadow:var(--sh-sm);
 }
 
-/* section badge */
 .sec{
-  font:700 12px "JetBrains Mono",monospace;
-  background:var(--fg);
-  color:var(--cd);
-  display:inline-block;
-  padding:4px 10px;
-  margin:0 0 14px;
-  letter-spacing:.5px;
-  text-transform:uppercase;
-  border:2px solid var(--ln);
+  font:700 12px "JetBrains Mono",monospace;background:var(--fg);color:var(--cd);
+  display:inline-block;padding:4px 10px;margin:0 0 14px;letter-spacing:.5px;
+  text-transform:uppercase;border:2px solid var(--ln);
 }
 
-/* grid cards */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
 .tl{
   display:flex;flex-direction:column;gap:2px;padding:14px;
   border:var(--bd);background:var(--cd);text-decoration:none;
   box-shadow:var(--sh);transition:transform .12s,box-shadow .12s,background .15s;
+  cursor:pointer;
 }
 .tl:hover{background:var(--yl);color:#000;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ln)}
 .tl:hover span{color:#000}
 .tl:active{transform:translate(3px,3px);box-shadow:none}
-.tl-head{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  margin-bottom:10px;
-}
-.ib{
-  width:38px;height:38px;border:var(--bd);display:grid;place-items:center;
-  background:var(--ac);color:#fff;box-shadow:var(--sh-sm);
-}
+.tl-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+.ib{width:38px;height:38px;border:var(--bd);display:grid;place-items:center;background:var(--ac);color:#fff;box-shadow:var(--sh-sm);}
 .ib svg.ico{width:19px;height:19px}
-.arr{
-  width:26px;height:26px;border:2px solid var(--ln);
-  background:var(--in);color:var(--fg);
-  display:grid;place-items:center;
-}
+.arr{width:26px;height:26px;border:2px solid var(--ln);background:var(--in);color:var(--fg);display:grid;place-items:center;}
 .tl:hover .arr{background:#000;color:#fff}
 .tl b{font-size:14px;font-weight:700;text-transform:uppercase}
 .tl span{color:var(--mut);font:600 11.5px "JetBrains Mono",monospace}
 
-/* footer */
+/* MODAL TENTANG SAYA */
+.modal{
+  position:fixed;inset:0;z-index:200;display:flex;justify-content:center;align-items:center;
+  background:rgba(0,0,0,.7);padding:20px;animation:svin .15s ease both;
+}
+.modal[hidden]{display:none}
+.modal-box{
+  background:var(--cd);border:var(--bd);box-shadow:var(--sh);
+  max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;position:relative;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:2px dashed var(--ln);padding-bottom:12px;}
+.modal-head h2{
+  font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:-.5px;
+  background:var(--fg);color:var(--cd);padding:4px 10px;border:2px solid var(--ln);
+}
+.modal-close{
+  width:36px;height:36px;background:var(--ac);color:#fff;border:var(--bd);
+  box-shadow:var(--sh-sm);display:grid;place-items:center;cursor:pointer;
+  transition:all .1s;font:700 18px 'JetBrains Mono',monospace;
+}
+.modal-close:hover{background:#ff3b14}
+.modal-close:active{transform:translate(2px,2px);box-shadow:none}
+.modal-body p{font:600 13px/1.65 'JetBrains Mono',monospace;color:var(--fg);margin-bottom:10px;}
+.modal-body p:last-child{margin-bottom:0}
+.modal-body .hl{background:var(--yl);color:#000;padding:1px 6px;border:1.5px solid var(--ln);font-weight:700;}
+
 .ft{
   text-align:center;color:var(--fg);
   font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;
@@ -192,7 +133,6 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
   border:var(--bd);background:var(--cd);box-shadow:var(--sh-sm);
 }
 
-/* story (gaya WhatsApp status) */
 .story{
   grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:14px 16px;
   border:var(--bd);background:var(--cd);color:var(--fg);box-shadow:var(--sh);
@@ -247,10 +187,8 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
 .sv-box.bad .sv-err{display:block}
 .sv-box.bad .sv-load{display:none}
 
-/* centang biru (akun terverifikasi) */
 .vf{display:inline-block;width:.8em;height:.8em;margin-left:7px;vertical-align:-.1em;flex:none;fill:#1d9bf0;stroke:var(--vs,var(--ln));stroke-width:1.2;stroke-linejoin:miter;overflow:visible}
 .sv-who .vf{--vs:#fff;width:1em;height:1em;margin-left:5px}
-
 </style>
 </head>
 <body>
@@ -286,119 +224,96 @@ svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;st
     </button>
 
     <a class="tl" href="https://wa.me/12269603404" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="message-circle"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>WhatsApp</b>
-      <span>Kirim Pesan</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="message-circle"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>WhatsApp</b><span>Kirim Pesan</span>
     </a>
 
     <a class="tl" href="https://www.tiktok.com/@iqblll12" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="music-2"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>TikTok</b>
-      <span>Lihat Profil</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="music-2"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>TikTok</b><span>Lihat Profil</span>
     </a>
 
     <a class="tl" href="https://www.instagram.com/iqbal_dev11" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="camera"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Instagram</b>
-      <span>Lihat Profil</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="camera"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Instagram</b><span>Lihat Profil</span>
     </a>
 
     <a class="tl" href="https://www.facebook.com/share/1CcYxnLT3J/" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="users"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Facebook</b>
-      <span>Lihat Profil</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="users"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Facebook</b><span>Lihat Profil</span>
     </a>
 
     <a class="tl" href="https://t.me/iqbal110022" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="send"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Telegram</b>
-      <span>Kirim Pesan</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="send"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Telegram</b><span>Kirim Pesan</span>
     </a>
 
     <a class="tl" href="https://discord.gg/AGMnxN5V" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="discord"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Discord</b>
-      <span>Kirim Pesan</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="discord"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Discord</b><span>Kirim Pesan</span>
     </a>
 
     <a class="tl" href="mailto:iqbaldevid01@gmail.com">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="mail"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Email</b>
-      <span>Kirim Email</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="mail"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Email</b><span>Kirim Email</span>
     </a>
+
     <a class="tl" href="https://github.com/ziyuebotwa77-star" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="github"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>GitHub</b>
-      <span>Lihat Profil</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="github"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>GitHub</b><span>Lihat Profil</span>
     </a>
+
     <a class="tl" href="https://iqbal-tools-1.vercel.app" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="wrench"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Web Tools 1</b>
-      <span>Buka Tools</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="wrench"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Web Tools 1</b><span>Buka Tools</span>
     </a>
 
     <a class="tl" href="https://iqbal-tools-2.vercel.app" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="wrench"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Web Tools 2</b>
-      <span>Buka Tools</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="wrench"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Web Tools 2</b><span>Buka Tools</span>
     </a>
 
-    <!-- CARD TEMPO-NADA (ICON HEADPHONES) -->
     <a class="tl" href="https://tempo-nada.vercel.app" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="headphones"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>Tempo-Nada</b>
-      <span>Buka Web</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="headphones"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Tempo-Nada</b><span>Buka Web</span>
     </a>
-    <!-- END CARD -->
 
-    <!-- CARD AIO DOWNLOADER (BARU) -->
     <a class="tl" href="https://aio-downloader-iqbl.vercel.app" target="_blank" rel="noopener">
-      <div class="tl-head">
-        <div class="ib"><i data-lucide="download"></i></div>
-        <span class="arr"><i data-lucide="arrow-up-right"></i></span>
-      </div>
-      <b>AIO Downloader</b>
-      <span>Download Media</span>
+      <div class="tl-head"><div class="ib"><i data-lucide="download"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>AIO Downloader</b><span>Download Media</span>
     </a>
-    <!-- END CARD -->
 
+    <a class="tl" href="https://stalker-web-iqbl.vercel.app" target="_blank" rel="noopener">
+      <div class="tl-head"><div class="ib"><i data-lucide="search"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Stalker Tools</b><span>Cek Akun &amp; ID</span>
+    </a>
+
+    <!-- CARD TENTANG SAYA (BARU, BUKA MODAL) -->
+    <button class="tl" type="button" id="aboutBtn" style="text-align:left;font-family:inherit">
+      <div class="tl-head"><div class="ib"><i data-lucide="user"></i></div><span class="arr"><i data-lucide="arrow-up-right"></i></span></div>
+      <b>Tentang Saya</b><span>Kenalan Yuk</span>
+    </button>
+    <!-- END CARD -->
   </div>
 
   <footer class="ft">Iqbal — IqbalDev © 2026</footer>
 </main>
+
+<!-- MODAL TENTANG SAYA -->
+<div class="modal" id="aboutModal" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="aboutTitle">Tentang Saya</h2>
+      <button class="modal-close" id="aboutClose" type="button" aria-label="Tutup">X</button>
+    </div>
+    <div class="modal-body">
+      <p>Halo, saya <span class="hl">Iqbal</span>, seorang developer web berusia <span class="hl">15 tahun</span> yang lahir pada 9 September 2011. Saya mulai tertarik dengan dunia pemrograman dari rasa penasaran sederhana: bagaimana sebuah halaman web bisa berjalan, bagaimana tombol bisa bereaksi, dan bagaimana kode bisa berubah menjadi sesuatu yang berguna.</p>
+      <p>Dari rasa penasaran itu, saya terus belajar secara otodidak. Mulai dari HTML, CSS, JavaScript, hingga memahami cara kerja API, membuat tampilan yang responsif, dan membangun tools yang benar-benar bisa dipakai orang banyak. Bagi saya, coding bukan sekadar menulis baris kode, tapi cara untuk menyelesaikan masalah dan menuangkan ide menjadi karya nyata.</p>
+      <p>Beberapa karya yang sudah saya bangun di antaranya <span class="hl">Iqbal Tools</span>, <span class="hl">Tempo-Nada</span>, <span class="hl">AIO Downloader</span>, dan <span class="hl">Stalker Tools</span>. Semua saya rancang dengan gaya yang tegas, unik, dan fokus pada kegunaan. Saya percaya, tampilan yang berani dan fungsi yang jelas bisa membuat sebuah tools terasa lebih hidup.</p>
+      <p>Saya masih punya banyak mimpi dan target ke depan: memperdalam backend, mempelajari aplikasi mobile native, dan suatu hari bisa membangun produk digital yang bermanfaat untuk banyak orang. Terima kasih sudah mampir ke halaman ini. Kalau ada ide, kolaborasi, atau sekadar ingin ngobrol soal teknologi, jangan ragu untuk menghubungi saya lewat platform yang tersedia di atas.</p>
+    </div>
+  </div>
+</div>
 
 <div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-label="Story Iqbal">
   <div class="sv-box" id="svBox">
@@ -435,10 +350,10 @@ const ICN={
   'play':'<path d="M7 4v16l13-8z"/>',
   'volume-2':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8v8M20 6v12"/>',
   'volume-x':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',
-  /* ICON BARU: HEADPHONES (Tempo-Nada) */
   'headphones':'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/>',
-  /* ICON BARU: DOWNLOAD (AIO Downloader) */
   'download':'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+  'search':'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+  'user':'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',
   'github':'<path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
   'discord':'<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>'
 };
@@ -464,7 +379,20 @@ btn.onclick=()=>{
 };
 try{if(localStorage.getItem('iq-theme')==='d')setTheme(true)}catch{}
 
-/* ===== story: video baru diminta saat dibuka, dilepas saat ditutup (anti-ngeleg) ===== */
+/* ===== MODAL TENTANG SAYA ===== */
+(()=>{
+  const modal=document.getElementById('aboutModal');
+  const open=document.getElementById('aboutBtn');
+  const close=document.getElementById('aboutClose');
+  const openModal=()=>{modal.hidden=false;document.body.style.overflow='hidden'};
+  const closeModal=()=>{modal.hidden=true;document.body.style.overflow=''};
+  open.addEventListener('click',openModal);
+  close.addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',e=>{if(!modal.hidden&&e.key==='Escape')closeModal()});
+})();
+
+/* ===== STORY ===== */
 (()=>{
   const SRC='https://videotourl.com/videos/1797048851007-d971f33a-f7c6-4d7f-ba0e-b210f2463408.mp4',KEY='iq-story-seen';
   const $=id=>document.getElementById(id);
@@ -472,9 +400,7 @@ try{if(localStorage.getItem('iq-theme')==='d')setTheme(true)}catch{}
   const sv=$('sv'),box=$('svBox'),v=$('svVideo'),fill=$('svFill'),stage=$('svStage'),mute=$('svMute'),open=$('storyBtn');
   let opened=false,raf=0,holdT=0,held=false,warmed=false,muted=false;
 
-  /* tanda sudah dilihat */
   try{if(localStorage.getItem(KEY)===SRC)open.classList.add('seen')}catch{}
-  /* mulai sambungan ke server saat jari/kursor menyentuh kartu (murah, video belum diunduh) */
   const warm=()=>{if(warmed)return;warmed=true;const l=document.createElement('link');l.rel='preconnect';l.href=new URL(SRC).origin;document.head.appendChild(l)};
   ['pointerenter','touchstart','focus'].forEach(e=>open.addEventListener(e,warm,{passive:true}));
 
@@ -486,9 +412,9 @@ try{if(localStorage.getItem('iq-theme')==='d')setTheme(true)}catch{}
     box.className='sv-box wait';fill.style.width='0%';
     sv.hidden=false;document.body.style.overflow='hidden';
     setMute();
-    v.preload='auto';v.src=SRC;           /* baru dipanggil di sini, bukan saat halaman dibuka */
+    v.preload='auto';v.src=SRC;
     const p=v.play();
-    if(p&&p.catch)p.catch(()=>{muted=true;setMute();v.play().catch(()=>{})});   /* suara diblokir browser -> bisu dulu */
+    if(p&&p.catch)p.catch(()=>{muted=true;setMute();v.play().catch(()=>{})});
     cancelAnimationFrame(raf);tick();
     try{localStorage.setItem(KEY,SRC)}catch{}
     open.classList.add('seen');
@@ -497,7 +423,7 @@ try{if(localStorage.getItem('iq-theme')==='d')setTheme(true)}catch{}
   function closeStory(){
     if(!opened)return;opened=false;
     cancelAnimationFrame(raf);clearTimeout(holdT);
-    v.pause();v.removeAttribute('src');v.load();   /* putus unduhan & bebaskan memori */
+    v.pause();v.removeAttribute('src');v.load();
     sv.hidden=true;document.body.style.overflow='';
     open.focus();
   }
@@ -514,7 +440,6 @@ try{if(localStorage.getItem('iq-theme')==='d')setTheme(true)}catch{}
   v.addEventListener('ended',closeStory);
   v.addEventListener('error',()=>{if(opened)box.className='sv-box bad'});
 
-  /* tahan = jeda, ketuk kiri = ulang, ketuk kanan = tutup (seperti WhatsApp) */
   stage.addEventListener('pointerdown',()=>{held=false;clearTimeout(holdT);holdT=setTimeout(()=>{held=true;v.pause()},180)});
   const rel=e=>{
     clearTimeout(holdT);
